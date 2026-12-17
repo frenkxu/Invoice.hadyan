@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadyan Klinik &amp; Apotek · Invoice (demo)</title>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#2E2B7A;--teal:#26A9DF;--ink:#1f2130;--muted:#6b6f80;--line:#e3e6ee;--bg:#f5f7fb;--card:#fff;--ok:#1f9d63;--err:#d14343;--warn:#b77a06;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:var(--navy)}
+.demo{background:#fff4d6;color:#6b4b00;font-size:13px;text-align:center;padding:6px 12px}
+header{background:#fff;border-bottom:3px solid var(--teal);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 16px}
+header img{height:42px;display:block}
+#nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex:1}
+#nav a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+#nav a.on,#nav a:hover{background:#eef1fa;color:var(--navy)}
+#nav .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.who{margin-left:auto;font-size:13px;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
+.wrap{max-width:1100px;margin:0 auto}
+main{padding:20px 16px 70px}
+h1{font-size:23px;margin:4px 0 16px;color:var(--navy);line-height:1.2}
+h2{font-size:17px;margin:22px 0 10px}h2.top{margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px 16px}
+.span2{grid-column:span 2}@media(max-width:560px){.span2{grid-column:auto}}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}.grid label{margin-top:0}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfd4e1;border-radius:8px;font:16px system-ui,sans-serif;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+textarea{min-height:72px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok);vertical-align:middle;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-radius:8px;padding:10px 16px;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none;background:#e9ecf4;color:var(--ink)}
+.btn.primary{background:var(--navy);color:#fff}.btn.teal{background:var(--teal);color:#fff}.btn.wa{background:#1fae54;color:#fff}.btn.danger{background:#fbeaea;color:var(--err)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.btn.wide{width:100%;margin-top:16px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row.gap{gap:10px;margin-top:6px}.row.end{justify-content:flex-end}.right{margin-left:auto}.end-self{align-self:end}
+.muted{color:var(--muted);font-size:13px}.hide{display:none}
+.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+table.list{width:100%;border-collapse:collapse}
+.list th,.list td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.list th{font-size:12px;color:var(--muted);background:#fafbfd;font-weight:600}
+.list .num{text-align:right;white-space:nowrap}
+.list tr.void td{color:#aaa;text-decoration:line-through}.list tr.paid td{background:#f2fbf6}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:#eef1fa;color:var(--navy)}
+.badge.sent{background:#e9f8f0;color:#146c43}.badge.void{background:#eee;color:#777}.badge.draft{background:#fff3e0;color:#8a5a00}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:10px}.flash.warn{background:#fff6e5;color:#8a5a00}
+.fee{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)!important;font-size:15px!important;cursor:pointer}
+.fee:has(input:checked){border-color:var(--teal);background:#f0f9fe}.fee .amt{margin-left:auto;color:var(--muted);white-space:nowrap}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 80px 110px auto;gap:8px;align-items:center;margin-bottom:8px}
+.line .amt{text-align:right;white-space:nowrap}
+@media(max-width:560px){.line{grid-template-columns:minmax(0,1fr) 70px auto}.line select{grid-column:1/-1}}
+.totals{text-align:right}.totals .inl{margin:0}.disc{width:140px;text-align:right}.grand{font-size:24px;font-weight:700;color:var(--navy);margin-top:8px}
+.big{font-size:21px;font-weight:700;color:var(--navy)}
+iframe.pdf{width:100%;height:76vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.confirm{display:flex!important;gap:10px;align-items:center;background:#fffbea;border:1px solid #f1df9a;border-radius:10px;padding:12px;color:var(--ink)!important;font-size:15px!important;margin:0 0 6px!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat span{color:var(--muted);font-size:13px}.stat b{display:block;font-size:21px;margin-top:2px}
+.stat.ok b{color:var(--ok)}.stat.no b{color:var(--warn)}
+.log div{padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
+.login{max-width:380px;margin:40px auto}.login img{display:block;height:120px;margin:0 auto 10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;transition:.25s;background:#1f2130;color:#fff;padding:12px 18px;border-radius:10px;max-width:90vw;z-index:20;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.err{background:var(--err)}#toast.warn{background:var(--warn)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px 3px 8.5em;text-align:left!important}
+.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--muted);font-size:12px;padding-top:2px}.stack td:empty{display:none}iframe.pdf{height:60vh}header .wrap{flex-wrap:nowrap;gap:8px;padding:6px 10px}header img{height:34px}#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#nav a{flex:none;padding:8px 9px}.who{flex:none;margin-left:6px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="demo">Demo version: data is saved only in this browser on this device. Use made-up patients only.</div>
+<header><div class="wrap"><a href="#invoices"><img id="hlogo" alt="Hadyan Klinik &amp; Apotek"></a><nav id="nav"></nav></div></header>
+<main class="wrap" id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+const LOGO={w:240,h:313,b64:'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'};
+const W_REG=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 350, 556, 350, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 350, 611, 350, 350, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 350, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500];
+const W_BOLD=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 350, 556, 350, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 350, 611, 350, 350, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 350, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+
+// ---------- tiny PDF writer (no libraries) ----------
+const MM = 72 / 25.4, PW = 595.28, PH = 841.89;
+function latin(s){ return String(s ?? '').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u00B7|\u2022/g,'-').replace(/[^\x00-\xFF]/g,'?'); }
+function textW(s, size, bold){ const W = bold ? W_BOLD : W_REG; let t = 0; for (const ch of latin(s)) t += W[ch.charCodeAt(0)] || 556; return t * size / 1000; }
+function wrap(s, width, size, bold){
+  const out = [];
+  for (const para of latin(s).split('\n')){
+    let line = '';
+    for (const word of para.split(' ')){
+      const tryL = line ? line + ' ' + word : word;
+      if (textW(tryL, size, bold) <= width || !line) line = tryL; else { out.push(line); line = word; }
+    }
+    out.push(line);
+  }
+  return out;
+}
+function hex(c){ const n = parseInt(c.slice(1),16); return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' '); }
+function esc(s){ return latin(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)'); }
+
+class PDF {
+  constructor(){ this.pages = []; this.add(); }
+  add(){ this.cur = []; this.pages.push(this.cur); }
+  // y is measured from the TOP of the page, in points
+  text(x, y, s, {size=9, bold=false, color='#222433', align='left'} = {}){
+    const w = textW(s, size, bold);
+    if (align === 'right') x -= w; else if (align === 'center') x -= w/2;
+    this.cur.push(`BT /${bold?'F2':'F1'} ${size} Tf ${hex(color)} rg ${x.toFixed(2)} ${(PH-y).toFixed(2)} Td (${esc(s)}) Tj ET`);
+  }
+  rect(x, y, w, h, {fill=null, stroke=null, lw=0.6} = {}){
+    let op = '';
+    if (fill) op += `${hex(fill)} rg `;
+    if (stroke) op += `${hex(stroke)} RG ${lw} w `;
+    op += `${x.toFixed(2)} ${(PH-y-h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${fill&&stroke?'B':fill?'f':'S'}`;
+    this.cur.push(op);
+  }
+  line(x1, y1, x2, y2, color='#DCDFE8', lw=0.6){ this.cur.push(`${hex(color)} RG ${lw} w ${x1.toFixed(2)} ${(PH-y1).toFixed(2)} m ${x2.toFixed(2)} ${(PH-y2).toFixed(2)} l S`); }
+  logo(x, y, h){ const w = h * LOGO.w / LOGO.h; this.cur.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${(PH-y-h).toFixed(2)} cm /Im1 Do Q`); this.usesLogo = true; }
+  bytes(title){
+    const enc = s => { const a = new Uint8Array(s.length); for (let i=0;i<s.length;i++) a[i] = s.charCodeAt(i) & 255; return a; };
+    const parts = [], offs = []; let len = 0;
+    const push = p => { const b = typeof p === 'string' ? enc(p) : p; parts.push(b); len += b.length; };
+    const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); (Array.isArray(body)?body:[body]).forEach(push); push(`\nendobj\n`); };
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    const nP = this.pages.length, first = 6;      // 1 catalog, 2 pages, 3 F1, 4 F2, 5 image, then page/content pairs, then info
+    const kids = this.pages.map((_,i)=>`${first+i*2} 0 R`).join(' ');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, `<< /Type /Pages /Kids [${kids}] /Count ${nP} >>`);
+    obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    obj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    const img = Uint8Array.from(atob(LOGO.b64), c => c.charCodeAt(0));
+    obj(5, [`<< /Type /XObject /Subtype /Image /Width ${LOGO.w} /Height ${LOGO.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`, img, '\nendstream']);
+    this.pages.forEach((ops, i) => {
+      const n = first + i*2, content = ops.join('\n');
+      obj(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R >> >> /Contents ${n+1} 0 R >>`);
+      obj(n+1, `<< /Length ${enc(content).length} >>\nstream\n${content}\nendstream`);
+    });
+    const infoN = first + nP*2;
+    obj(infoN, `<< /Title (${esc(title)}) /Producer (Hadyan Invoice) >>`);
+    const xref = len, total = infoN + 1;
+    let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
+    for (let i=1;i<total;i++) x += String(offs[i]).padStart(10,'0') + ' 00000 n \n';
+    push(x + `trailer\n<< /Size ${total} /Root 1 0 R /Info ${infoN} 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    const out = new Uint8Array(len); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
+    return out;
+  }
+}
+
+const NAVY='#2E2B7A', TEAL='#26A9DF', INK='#222433', MUTED='#6B6F80', LINE='#DCDFE8', SOFT='#F3F6FB';
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const rp = v => 'Rp ' + Math.round(+v||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const tgl = d => { if(!d) return '-'; const [y,m,dd] = d.slice(0,10).split('-').map(Number); return `${dd} ${BULAN[m-1]} ${y}`; };
+function ageOf(dob){ if(!dob) return null; const [y,m,d] = dob.split('-').map(Number), t = new Date(); return t.getFullYear()-y-((t.getMonth()+1<m || (t.getMonth()+1===m && t.getDate()<d))?1:0); }
+
+function buildInvoicePdf(inv, patient, items, S){
+  const p = new PDF(), L = 16*MM, R = PW - 16*MM, CW = R - L, bottom = PH - 30*MM;
+  const now = new Date(), printed = `${tgl(localISO(now))} pukul ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const pageDeco = () => {
+    p.rect(0, 0, PW, 4, {fill: TEAL});
+    p.line(L, PH-20*MM, R, PH-20*MM);
+    p.text(PW/2, PH-15*MM, `Dokumen ini dicetak secara digital pada tanggal ${printed}  -  ${inv.number}`, {size:7.5, color:MUTED, align:'center'});
+    p.text(PW/2, PH-11*MM, [S.clinic_name, S.clinic_phone].filter(Boolean).join('  -  '), {size:7.5, color:MUTED, align:'center'});
+  };
+  pageDeco();
+  // header
+  let y = 14*MM;
+  p.logo(L, y, 26*MM);
+  p.text(R, y+22, 'INVOICE', {size:24, bold:true, color:NAVY, align:'right'});
+  p.text(R, y+38, inv.number, {size:9, align:'right'});
+  p.text(R, y+50, tgl(inv.invoice_date), {size:8.5, color:MUTED, align:'right'});
+  y += 26*MM + 8;
+  for (const l of [S.clinic_address, S.clinic_phone && 'Telp/WA: '+S.clinic_phone].filter(Boolean).flatMap(t => wrap(t, CW*0.5, 8))){ p.text(L, y, l, {size:8, color:MUTED}); y += 10.5; }
+  y += 6*MM;
+  // patient (name + date of birth only) and invoice box
+  const a = ageOf(patient.dob);
+  p.text(L, y, 'Ditagihkan kepada', {size:7.5, color:MUTED});
+  p.text(L, y+16, patient.name, {size:13, bold:true});
+  p.text(L, y+34, 'Tanggal lahir', {size:7.5, color:MUTED});
+  p.text(L+30*MM, y+34, patient.dob ? `${tgl(patient.dob)}${a!==null?` (${a} tahun)`:''}` : '-', {size:9.5});
+  const bx = L + CW*0.58, bw = CW*0.42, bh = 64;
+  p.rect(bx, y-10, bw, bh, {fill:SOFT, stroke:LINE});
+  [['No. Invoice', inv.number], ['Tanggal', tgl(inv.invoice_date)], ['Total Tagihan', rp(inv.total)]].forEach(([k,v],i) => {
+    const ry = y + 6 + i*18;
+    p.text(bx+5*MM, ry, k, {size:7.5, color:MUTED}); p.text(bx+33*MM, ry, v, {size:9.5});
+    if (i<2) p.line(bx+5*MM, ry+6, bx+bw-5*MM, ry+6);
+  });
+  y += bh + 8*MM;
+  // items table
+  const cNo = L+5, cDesc = L+10*MM, cQty = R-66*MM-4, cPrice = R-34*MM-4, cTot = R-4, descW = cQty - 18*MM - cDesc;
+  const head = () => { p.rect(L, y, CW, 18, {fill:NAVY}); p.text(cNo, y+12, 'No', {size:8, bold:true, color:'#FFFFFF'}); p.text(cDesc, y+12, 'Keterangan', {size:8, bold:true, color:'#FFFFFF'});
+    p.text(cQty, y+12, 'Jml', {size:8, bold:true, color:'#FFFFFF', align:'right'}); p.text(cPrice, y+12, 'Harga', {size:8, bold:true, color:'#FFFFFF', align:'right'}); p.text(cTot, y+12, 'Total', {size:8, bold:true, color:'#FFFFFF', align:'right'}); y += 18; };
+  const need = h => { if (y + h > bottom){ p.add(); pageDeco(); y = 16*MM; head(); } };
+  head();
+  let n = 0;
+  for (const [kind, title] of [['fee','JASA DOKTER / TINDAKAN'], ['medicine','OBAT']]){
+    const g = items.filter(i => i.kind === kind); if (!g.length) continue;
+    need(36); p.rect(L, y, CW, 18, {fill:SOFT}); p.text(cNo, y+12, title, {size:8, bold:true, color:NAVY}); y += 18;
+    for (const it of g){
+      const lines = wrap(it.description, descW, 9), h = Math.max(20, lines.length*12 + 8);
+      need(h); n++;
+      p.text(cNo, y+13, String(n)); lines.forEach((l,i) => p.text(cDesc, y+13+i*12, l));
+      p.text(cQty, y+13, String(it.qty), {align:'right'}); p.text(cPrice, y+13, rp(it.unit_price), {align:'right'}); p.text(cTot, y+13, rp(it.amount), {align:'right'});
+      y += h; p.line(L, y, R, y, LINE, 0.4);
+    }
+  }
+  // totals
+  need(80); y += 14;
+  const tl = R - 80*MM + 40*MM - 4;
+  p.text(tl, y, 'Sub-Total', {align:'right'}); p.text(cTot, y, rp(inv.subtotal), {align:'right'}); y += 16;
+  if (inv.discount){ p.text(tl, y, 'Diskon', {align:'right'}); p.text(cTot, y, '-'+rp(inv.discount), {align:'right'}); y += 16; }
+  p.line(R-80*MM, y-6, R, y-6, TEAL, 1.2); y += 10;
+  p.text(tl, y, 'TOTAL', {size:11.5, bold:true, color:NAVY, align:'right'}); p.text(cTot, y, rp(inv.total), {size:11.5, bold:true, color:NAVY, align:'right'});
+  y += 12*MM;
+  if (inv.notes){ const ls = wrap(inv.notes, CW, 9); need(14 + ls.length*12); p.text(L, y, 'Catatan', {size:7.5, color:MUTED}); y += 13; ls.forEach(l => { p.text(L, y, l); y += 12; }); y += 4*MM; }
+  if (S.footer_note){ for (const l of wrap(S.footer_note, CW, 8)){ need(12); p.text(L, y, l, {size:8, color:MUTED}); y += 10.5; } }
+  if (p.pages.length > 1){ const tot = p.pages.length; p.pages.forEach((pg,i) => { p.cur = pg; p.text(R, PH-11*MM, `Hal. ${i+1}/${tot}`, {size:7.5, color:MUTED, align:'right'}); }); }
+  return p.bytes('Invoice ' + inv.number);
+}
+function localISO(d = new Date()){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+document.getElementById('hlogo').src = 'data:image/jpeg;base64,' + LOGO.b64;
+{
+// ---------- data (saved in this browser only) ----------
+const KEY = 'hadyan_demo_v1';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowStr = () => { const d = new Date(); return `${localISO(d)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const nid = list => list.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+const toInt = v => parseInt(String(v ?? '').replace(/\D/g, ''), 10) || 0;
+const mask = v => !v ? '-' : '•'.repeat(Math.max(0, v.length - 4)) + v.slice(-4);
+const waNum = raw => { let d = String(raw||'').replace(/\D/g,''); if (d.startsWith('0')) d = '62'+d.slice(1); else if (d.startsWith('8')) d = '62'+d; return d; };
+
+let db, me = null, mem = {};
+function seed(){
+  const t = new Date(), m0 = localISO(t), prev = new Date(t.getFullYear(), t.getMonth()-1, 15), m1 = localISO(prev), stamp = nowStr();
+  const d = {
+    users: [
+      {id:1, username:'admin', name:'Administrator', pass:'admin', role:'admin', active:true},
+      {id:2, username:'kasir', name:'Kasir Demo', pass:'kasir', role:'staff', active:true}],
+    settings: {clinic_name:'Hadyan Klinik & Apotek', clinic_address:'', clinic_phone:'', invoice_prefix:'INV/HDY',
+      footer_note:'Terima kasih atas kepercayaan Anda kepada Hadyan Klinik & Apotek.',
+      wa_template:'Halo {nama}, berikut invoice {nomor} dari {klinik} tanggal {tanggal} dengan total {total}. Terima kasih, semoga lekas sembuh.'},
+    fees: [
+      {id:1, name:'Konsultasi Dokter Umum', amount:50000, active:true},
+      {id:2, name:'Konsultasi Dokter Spesialis', amount:150000, active:true},
+      {id:3, name:'Tindakan / Perawatan Luka', amount:75000, active:true}],
+    medicines: [
+      {id:1, name:'Paracetamol 500 mg', unit:'tablet', price:1000, active:true, updated:stamp},
+      {id:2, name:'Amoxicillin 500 mg', unit:'kapsul', price:2500, active:true, updated:stamp},
+      {id:3, name:'OBH Sirup 100 ml', unit:'botol', price:18000, active:true, updated:stamp},
+      {id:4, name:'Cetirizine 10 mg', unit:'tablet', price:1500, active:true, updated:stamp},
+      {id:5, name:'Antasida Doen', unit:'tablet', price:800, active:true, updated:stamp}],
+    patients: [
+      {id:1, name:'Budi Santoso', dob:'1985-06-02', address:'Jl. Contoh No. 1', whatsapp:'081200000001', id_number:'3500000000000001', created:stamp},
+      {id:2, name:'Siti Rahmawati', dob:'1992-11-20', address:'Jl. Contoh No. 2', whatsapp:'081200000002', id_number:'3500000000000002', created:stamp},
+      {id:3, name:'Ahmad Fauzi', dob:'2010-03-14', address:'Jl. Contoh No. 3', whatsapp:'081200000003', id_number:'3500000000000003', created:stamp}],
+    invoices: [], log: []
+  };
+  const mk = (pid, date, fees, meds, paid) => {
+    const items = [...fees.map(f => { const x = d.fees.find(y => y.id === f); return {kind:'fee', ref_id:f, description:x.name, qty:1, unit_price:x.amount, amount:x.amount}; }),
+                   ...meds.map(([m,q]) => { const x = d.medicines.find(y => y.id === m); return {kind:'medicine', ref_id:m, description:`${x.name} (${x.unit})`, qty:q, unit_price:x.price, amount:q*x.price}; })];
+    const sub = items.reduce((s,i) => s+i.amount, 0);
+    d.invoices.push({id:nid(d.invoices), number:nextNumber(d, date), patient_id:pid, invoice_date:date, status:'sent', paid, paid_at: paid?stamp:null,
+      notes:'', subtotal:sub, discount:0, total:sub, items, created_by:2, created_at:stamp, sent_at:stamp, verified_by:'Kasir Demo'});
+  };
+  mk(1, m1, [1], [[1,10],[3,1]], true); mk(2, m1, [2], [[4,10]], true); mk(3, m1, [1], [[2,15]], false);
+  mk(1, m0, [1], [[5,10]], true); mk(2, m0, [1,3], [[2,10],[1,10]], false);
+  return d;
+}
+function nextNumber(d, date){
+  const prefix = `${d.settings.invoice_prefix}/${date.slice(0,7).replace('-','')}/`;
+  const seq = d.invoices.filter(i => i.number.startsWith(prefix)).reduce((m,i) => Math.max(m, toInt(i.number.slice(prefix.length))), 0);
+  return prefix + String(seq+1).padStart(4,'0');
+}
+function load(){ try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) { db = null; } if (!db || !db.users) { db = seed(); save(); } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) { toast('This browser could not save. Data will be lost when the page closes.'); } }
+function log(action, detail=''){ db.log.unshift({at:nowStr(), user: me?.username || '-', action, detail}); db.log = db.log.slice(0, 300); save(); }
+function getSess(){ try { return +sessionStorage.getItem(KEY+'_u') || null; } catch(e) { return mem.u || null; } }
+function setSess(id){ try { id ? sessionStorage.setItem(KEY+'_u', id) : sessionStorage.removeItem(KEY+'_u'); } catch(e) { mem.u = id; } }
+const isAdmin = () => me?.role === 'admin';
+const P = id => db.patients.find(p => p.id === +id);
+const INV = id => db.invoices.find(i => i.id === +id);
+
+function toast(msg, kind='ok'){ const t = $('#toast'); t.textContent = msg; t.className = 'show ' + kind; clearTimeout(t._t); t._t = setTimeout(() => t.className = '', 3200); }
+function download(bytesOrText, name, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytesOrText], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+const fname = inv => 'Invoice-' + inv.number.replace(/[^A-Za-z0-9-]+/g, '-') + '.pdf';
+const pdfOf = inv => buildInvoicePdf(inv, P(inv.patient_id), inv.items, db.settings);
+function waMessage(inv){
+  const p = P(inv.patient_id), S = db.settings;
+  return S.wa_template.replace(/{nama}/g, p.name).replace(/{nomor}/g, inv.number).replace(/{klinik}/g, S.clinic_name)
+    .replace(/{tanggal}/g, tgl(inv.invoice_date)).replace(/{total}/g, rp(inv.total)).replace(/{link}/g, '').trim();
+}
+
+// ---------- views ----------
+const V = {};
+V.login = () => `
+  <form class="card login" id="loginf">
+    <img src="data:image/jpeg;base64,${LOGO.b64}" alt="Hadyan Klinik & Apotek">
+    <label for="lu">Username</label><input id="lu" autocapitalize="none" autocomplete="username" required>
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+    <button class="btn primary wide">Log in</button>
+    <p class="muted">Demo logins: <b>admin / admin</b> (everything) or <b>kasir / kasir</b> (staff: patients and invoices only).</p>
+  </form>`;
+
+V.invoices = () => {
+  const drafts = db.invoices.filter(i => i.status === 'draft').reverse();
+  const today = localISO(), sent = db.invoices.filter(i => i.status === 'sent' && i.sent_at.startsWith(today)).reverse();
+  const row = (i, btn) => `<tr><td>${h(i.number)}</td><td>${h(P(i.patient_id)?.name)}</td><td>${tgl(i.invoice_date)}</td><td class="num">${rp(i.total)}</td><td class="num">${btn}</td></tr>`;
+  return `<div class="row"><h1>Invoices</h1><a class="btn primary right" href="#new">+ New invoice</a></div>
+  <h2>Drafts waiting for check &amp; send</h2>
+  <div class="tw"><table class="list stack"><thead><tr><th>Number</th><th>Patient</th><th>Date</th><th class="num">Total</th><th></th></tr></thead><tbody>
+  ${drafts.map(i => row(i, `<a class="btn teal sm" href="#preview-${i.id}">Check &amp; send</a>`)).join('') || '<tr><td colspan="5" class="muted" data-l="">No drafts.</td></tr>'}</tbody></table></div>
+  <h2>Sent today</h2>
+  <div class="tw"><table class="list stack"><thead><tr><th>Number</th><th>Patient</th><th>Date</th><th class="num">Total</th><th></th></tr></thead><tbody>
+  ${sent.map(i => row(i, `<a class="btn sm" href="#share-${i.id}">Resend</a>`)).join('') || '<tr><td colspan="5" class="muted" data-l="">Nothing sent yet today.</td></tr>'}</tbody></table></div>
+  ${isAdmin() ? '<p class="muted">All sent invoices are in the <a href="#recap">monthly recap</a>.</p>' : ''}`;
+};
+
+V.patients = () => {
+  const q = (mem.pq || '').toLowerCase();
+  const rows = db.patients.filter(p => !q || [p.name, p.whatsapp, p.id_number].some(x => (x||'').toLowerCase().includes(q))).sort((a,b) => a.name.localeCompare(b.name));
+  return `<div class="row"><h1>Patients</h1><a class="btn primary right" href="#patient-new">+ Register patient</a></div>
+  <div class="card"><input id="pq" placeholder="Search name, WhatsApp or ID number" value="${h(mem.pq||'')}"></div>
+  <div class="tw"><table class="list stack"><thead><tr><th>Name</th><th>Date of birth</th><th>WhatsApp</th><th>ID number</th><th></th></tr></thead><tbody>
+  ${rows.map(p => `<tr><td><a href="#patient-${p.id}"><b>${h(p.name)}</b></a></td><td>${p.dob ? tgl(p.dob) + ` <span class="muted">(${ageOf(p.dob)} th)</span>` : '-'}</td>
+    <td>${h(p.whatsapp || '-')}</td><td>${h(mask(p.id_number))}</td><td class="num"><a class="btn teal sm" href="#new-${p.id}">New invoice</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted" data-l="">No patients found.</td></tr>'}
+  </tbody></table></div>`;
+};
+
+V.patient = id => {
+  const p = id === 'new' ? {} : P(id); if (!p) return V.notfound();
+  const invs = id === 'new' ? [] : db.invoices.filter(i => i.patient_id === p.id).reverse();
+  return `<h1>${id === 'new' ? 'Register new patient' : 'Edit patient'}</h1>
+  <form class="card" id="patf" data-id="${h(id)}">
+    <div class="grid">
+      <div><label for="f_name">Full name *</label><input id="f_name" value="${h(p.name)}" required></div>
+      <div><label for="f_dob">Date of birth</label><input id="f_dob" type="date" value="${h(p.dob)}"></div>
+      <div><label for="f_wa">WhatsApp number</label><input id="f_wa" inputmode="tel" placeholder="08xxxxxxxxxx" value="${h(p.whatsapp)}"></div>
+      <div><label for="f_idn">ID number (KTP/NIK)</label><input id="f_idn" inputmode="numeric" value="${h(p.id_number)}"></div>
+    </div>
+    <label for="f_addr">Address</label><textarea id="f_addr">${h(p.address)}</textarea>
+    <div class="row gap"><button class="btn primary" data-then="list">Save</button><button class="btn teal" data-then="invoice">Save &amp; make invoice</button><a class="btn" href="#patients">Cancel</a></div>
+  </form>
+  ${invs.length ? `<h2>Invoices for this patient</h2><div class="tw"><table class="list stack"><thead><tr><th>Number</th><th>Date</th><th>Status</th><th class="num">Total</th></tr></thead><tbody>
+    ${invs.map(i => `<tr><td><a href="#${i.status==='draft'?'preview':'share'}-${i.id}">${h(i.number)}</a></td><td>${tgl(i.invoice_date)}</td><td><span class="badge ${i.status}">${i.status}</span></td><td class="num">${rp(i.total)}</td></tr>`).join('')}
+  </tbody></table></div>` : ''}`;
+};
+
+V.invform = (invId, patientId) => {
+  const inv = invId ? INV(invId) : null;
+  if (invId && (!inv || inv.status !== 'draft')) { location.hash = inv ? '#share-' + inv.id : '#invoices'; return ''; }
+  const sel = P(inv ? inv.patient_id : patientId);
+  const label = p => `${p.name} - ${p.whatsapp || '-'} - ${mask(p.id_number)}`;
+  const feeIds = new Set((inv?.items || []).filter(i => i.kind === 'fee').map(i => i.ref_id));
+  mem.lines = (inv?.items || []).filter(i => i.kind === 'medicine').map(i => ({id:i.ref_id, qty:i.qty}));
+  if (!mem.lines.length) mem.lines = [{id:'', qty:1}];
+  return `<h1>${inv ? 'Edit draft ' + h(inv.number) : 'New invoice'}</h1>
+  <form id="invf" data-id="${inv ? inv.id : ''}">
+    <div class="card grid">
+      <div class="span2"><label for="ptsearch">Patient *</label>
+        <input id="ptsearch" list="ptlist" autocomplete="off" placeholder="Type patient name, WhatsApp or ID…" value="${sel ? h(label(sel)) : ''}">
+        <input type="hidden" id="patient_id" value="${sel ? sel.id : ''}">
+        <datalist id="ptlist">${db.patients.map(p => `<option data-id="${p.id}" value="${h(label(p))}"></option>`).join('')}</datalist>
+        <p class="muted">Not registered yet? <a href="#patient-new">Register patient first</a>.</p></div>
+      <div><label for="invdate">Invoice date</label><input id="invdate" type="date" value="${inv ? inv.invoice_date : localISO()}" required></div>
+    </div>
+    <div class="card"><h2 class="top">Doctor's fees</h2><div class="grid fees">
+      ${db.fees.filter(f => f.active).map(f => `<label class="fee"><input type="checkbox" class="feebox" value="${f.id}" data-amount="${f.amount}" ${feeIds.has(f.id)?'checked':''}> <span>${h(f.name)}</span><span class="amt">${rp(f.amount)}</span></label>`).join('') || '<p class="muted">No fee types yet.</p>'}
+    </div></div>
+    <div class="card"><h2 class="top">Medicines</h2><div id="lines"></div>
+      <button type="button" class="btn sm" id="addline">+ Add medicine</button></div>
+    <div class="card grid">
+      <div><label for="notes">Notes on invoice (optional)</label><textarea id="notes" placeholder="e.g. aturan pakai, kontrol ulang">${h(inv?.notes)}</textarea></div>
+      <div class="totals"><div>Subtotal: <b id="subtotal">Rp 0</b></div>
+        <div class="row end"><label for="discount" class="inl">Discount (Rp)</label><input id="discount" inputmode="numeric" class="disc" value="${inv?.discount || 0}"></div>
+        <div class="grand" id="grand">Rp 0</div></div>
+    </div>
+    <div class="row gap"><button class="btn primary">Save &amp; preview PDF →</button><a class="btn" href="#invoices">Cancel</a></div>
+  </form>`;
+};
+function drawLines(){
+  const meds = db.medicines.filter(m => m.active).sort((a,b) => a.name.localeCompare(b.name));
+  $('#lines').innerHTML = mem.lines.map((l, i) => {
+    const m = db.medicines.find(x => x.id === +l.id);
+    return `<div class="line" data-i="${i}">
+      <select class="med" aria-label="Medicine"><option value="">— choose medicine —</option>${meds.map(x => `<option value="${x.id}" ${x.id === +l.id ? 'selected' : ''}>${h(x.name)}${x.unit ? ' (' + h(x.unit) + ')' : ''} · ${rp(x.price)}</option>`).join('')}</select>
+      <input class="qty" type="number" min="1" step="1" value="${l.qty}" aria-label="Quantity">
+      <span class="amt">${m ? rp(m.price * (+l.qty || 0)) : '-'}</span>
+      <button type="button" class="btn danger sm del" aria-label="Remove">✕</button></div>`;
+  }).join('');
+  recalc();
+}
+function recalc(){
+  let sub = 0;
+  mem.lines.forEach(l => { const m = db.medicines.find(x => x.id === +l.id); if (m) sub += m.price * (Math.max(0, +l.qty || 0)); });
+  $$('.feebox:checked').forEach(c => sub += +c.dataset.amount);
+  const disc = Math.min(sub, toInt($('#discount').value));
+  $('#subtotal').textContent = rp(sub); $('#grand').textContent = rp(sub - disc);
+}
+
+V.preview = id => {
+  const inv = INV(id); if (!inv) return V.notfound();
+  if (inv.status !== 'draft') { location.hash = '#share-' + id; return ''; }
+  const p = P(inv.patient_id);
+  if (mem.pdfUrl) URL.revokeObjectURL(mem.pdfUrl);
+  mem.pdfUrl = URL.createObjectURL(new Blob([pdfOf(inv)], {type:'application/pdf'}));
+  return `<div class="row"><h1>Check invoice before sending</h1><span class="badge draft right">Draft</span></div>
+  <div class="card row"><div><b>${h(p.name)}</b> · ${h(p.whatsapp || 'no WhatsApp number')}<div class="muted">${h(inv.number)} · ${tgl(inv.invoice_date)}</div></div><div class="big right">${rp(inv.total)}</div></div>
+  <iframe class="pdf" src="${mem.pdfUrl}#view=FitH" title="Invoice PDF preview"></iframe>
+  <p class="muted">PDF not showing on your phone? <a href="${mem.pdfUrl}" target="_blank" rel="noopener">Open the PDF</a>.</p>
+  <div class="card">
+    ${!p.whatsapp ? `<div class="flash warn">This patient has no WhatsApp number. <a href="#patient-${p.id}">Add one</a> before sending.</div>` : ''}
+    <label class="confirm"><input type="checkbox" id="checked"> I have checked the patient details, items and total on this invoice.</label>
+    <div class="row gap"><button class="btn primary" id="verify">Verify &amp; continue to send →</button><a class="btn" href="#edit-${inv.id}">Edit</a>
+      <button class="btn danger right" id="deldraft">Delete draft</button></div>
+    <p class="muted">After verifying, the invoice is locked and appears in the monthly recap.</p>
+  </div>`;
+};
+
+V.share = id => {
+  const inv = INV(id); if (!inv) return V.notfound();
+  if (inv.status === 'draft') { location.hash = '#preview-' + id; return ''; }
+  const p = P(inv.patient_id), msg = waMessage(inv), num = waNum(p.whatsapp);
+  return `<div class="row"><h1>Send invoice by WhatsApp</h1><span class="badge ${inv.status === 'void' ? 'void' : 'sent'} right">${inv.status === 'void' ? 'Cancelled' : 'Verified'}</span></div>
+  <div class="card row"><div><b>${h(p.name)}</b> · ${h(p.whatsapp || 'no WhatsApp number')}<div class="muted">${h(inv.number)} · ${tgl(inv.invoice_date)}</div></div><div class="big right">${rp(inv.total)}</div></div>
+  ${inv.status === 'void' ? '<div class="flash warn">This invoice was cancelled and should not be sent.</div>' : `
+  <div class="card"><h2 class="top">Send the PDF</h2>
+    <div class="row gap"><button class="btn wa" id="sharepdf">Share PDF to WhatsApp</button>
+      ${num ? `<a class="btn teal" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Open chat with ${h(p.name.split(' ')[0])}</a>` : ''}
+      <button class="btn" id="dlpdf">Download PDF</button></div>
+    <p class="muted"><b>Phone/tablet:</b> “Share PDF to WhatsApp” opens the share menu: pick WhatsApp, then the patient.<br>
+    <b>Computer:</b> click “Download PDF”, then “Open chat” (the message is already written) and drag the PDF into the chat.</p>
+    <label for="msg">Message</label><textarea id="msg" rows="4" readonly>${h(msg)}</textarea></div>`}
+  <a class="btn" href="#new">+ Next invoice</a>`;
+};
+
+V.recap = () => {
+  const month = mem.month || localISO().slice(0,7), st = mem.rst || 'all';
+  const all = db.invoices.filter(i => i.status !== 'draft' && i.invoice_date.startsWith(month)).sort((a,b) => (a.invoice_date+a.number).localeCompare(b.invoice_date+b.number));
+  const rows = all.filter(i => st === 'all' || (i.status === 'sent' && (st === 'paid' ? i.paid : !i.paid)));
+  const [y, m] = month.split('-').map(Number);
+  return `<div class="row"><h1>Monthly recap · ${BULAN[m-1]} ${y}</h1><button class="btn sm right" id="csv">Export CSV</button></div>
+  <div class="card row gap">
+    <div><label for="rmonth">Month (by invoice date)</label><input type="month" id="rmonth" value="${month}"></div>
+    <div><label for="rst">Show</label><select id="rst">${[['all','All'],['unpaid','Unpaid only'],['paid','Paid only']].map(([v,t]) => `<option value="${v}" ${st===v?'selected':''}>${t}</option>`).join('')}</select></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tw"><table class="list stack"><thead><tr><th>Paid</th><th>Invoice</th><th>Date</th><th>Patient</th><th class="num">Total</th><th>Verified by</th><th></th></tr></thead><tbody>
+  ${rows.map(i => `<tr class="${i.status === 'void' ? 'void' : i.paid ? 'paid' : ''}">
+    <td>${i.status === 'sent' ? `<input type="checkbox" class="paidbox" data-id="${i.id}" ${i.paid ? 'checked' : ''} aria-label="Paid">` : '<span class="badge void">void</span>'}</td>
+    <td><a href="#share-${i.id}">${h(i.number)}</a></td><td>${tgl(i.invoice_date)}</td><td>${h(P(i.patient_id)?.name)}</td><td class="num">${rp(i.total)}</td>
+    <td class="muted">${h(i.verified_by || '-')}${i.paid ? `<br>paid ${h(i.paid_at)}` : ''}</td>
+    <td class="num">${i.status === 'sent' ? `<button class="btn danger sm void" data-id="${i.id}">Void</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="muted" data-l="">No sent invoices for this month.</td></tr>'}
+  </tbody></table></div>`;
+};
+function drawStats(){
+  const month = mem.month || localISO().slice(0,7);
+  const s = db.invoices.filter(i => i.status === 'sent' && i.invoice_date.startsWith(month));
+  const paid = s.filter(i => i.paid), sum = a => a.reduce((t,i) => t + i.total, 0);
+  $('#stats').innerHTML = `<div class="stat"><span>Invoices sent</span><b>${s.length}</b></div><div class="stat"><span>Total billed</span><b>${rp(sum(s))}</b></div>
+    <div class="stat ok"><span>Paid (${paid.length})</span><b>${rp(sum(paid))}</b></div><div class="stat no"><span>Unpaid (${s.length - paid.length})</span><b>${rp(sum(s) - sum(paid))}</b></div>`;
+}
+
+V.medicines = () => `<h1>Medicines &amp; prices</h1>
+  <form class="card" id="addmed"><h2 class="top">Add new medicine</h2><div class="grid">
+    <div><label for="m_name">Name *</label><input id="m_name" required placeholder="e.g. Ibuprofen 400 mg"></div>
+    <div><label for="m_unit">Unit</label><input id="m_unit" placeholder="tablet / botol / strip"></div>
+    <div><label for="m_price">Price per unit (Rp) *</label><input id="m_price" inputmode="numeric" required></div>
+    <div class="end-self"><button class="btn primary">Add medicine</button></div></div></form>
+  <p class="muted">Changing a price only affects new invoices. Old invoices keep the price they were made with. Untick “Active” to hide a medicine from the invoice form.</p>
+  <div class="tw"><table class="list stack"><thead><tr><th>Name</th><th>Unit</th><th>Price (Rp)</th><th>Active</th><th></th></tr></thead><tbody>
+  ${[...db.medicines].sort((a,b) => (b.active - a.active) || a.name.localeCompare(b.name)).map(m => `<tr data-id="${m.id}">
+    <td><input class="e_name" value="${h(m.name)}" aria-label="Name"></td><td><input class="e_unit" value="${h(m.unit)}" aria-label="Unit"></td>
+    <td><input class="e_price" value="${m.price}" inputmode="numeric" aria-label="Price"><div class="muted">updated ${h(m.updated?.slice(0,10))}</div></td>
+    <td><input type="checkbox" class="e_active" ${m.active ? 'checked' : ''} aria-label="Active"></td><td><button class="btn sm savemed">Save</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+
+V.fees = () => `<h1>Doctor's fees</h1>
+  <form class="card" id="addfee"><h2 class="top">Add fee type</h2><div class="grid">
+    <div><label for="fe_name">Fee name *</label><input id="fe_name" required placeholder="e.g. Konsultasi Dokter Gigi"></div>
+    <div><label for="fe_amt">Amount (Rp) *</label><input id="fe_amt" inputmode="numeric" required></div>
+    <div class="end-self"><button class="btn primary">Add fee</button></div></div></form>
+  <p class="muted">Staff can tick one or more active fees on each invoice. Changes only affect new invoices.</p>
+  <div class="tw"><table class="list stack"><thead><tr><th>Fee name</th><th>Amount (Rp)</th><th>Active</th><th></th></tr></thead><tbody>
+  ${db.fees.map(f => `<tr data-id="${f.id}"><td><input class="e_name" value="${h(f.name)}" aria-label="Fee name"></td><td><input class="e_amt" value="${f.amount}" inputmode="numeric" aria-label="Amount"></td>
+    <td><input type="checkbox" class="e_active" ${f.active ? 'checked' : ''} aria-label="Active"></td><td><button class="btn sm savefee">Save</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+
+V.users = () => `<h1>Users &amp; access</h1>
+  <div class="card muted"><b>Staff</b>: register patients, make invoices, check &amp; send them.<br><b>Admin</b>: also monthly recap, medicines, doctor fees, users and settings.</div>
+  <form class="card" id="adduser"><h2 class="top">Add user</h2><div class="grid">
+    <div><label for="u_name">Username *</label><input id="u_name" required autocapitalize="none"></div>
+    <div><label for="u_full">Full name</label><input id="u_full"></div>
+    <div><label for="u_pass">Password *</label><input id="u_pass" required></div>
+    <div><label for="u_role">Role</label><select id="u_role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div>
+    <div class="end-self"><button class="btn primary">Create user</button></div></div></form>
+  <div class="tw"><table class="list stack"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Active</th><th>New password</th><th></th></tr></thead><tbody>
+  ${db.users.map(u => `<tr data-id="${u.id}"><td><b>${h(u.username)}</b></td><td><input class="e_name" value="${h(u.name)}" aria-label="Name"></td>
+    <td><select class="e_role" aria-label="Role"><option value="staff" ${u.role==='staff'?'selected':''}>Staff</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select></td>
+    <td><input type="checkbox" class="e_active" ${u.active ? 'checked' : ''} aria-label="Active"></td><td><input class="e_pass" placeholder="leave empty to keep" aria-label="New password"></td>
+    <td><button class="btn sm saveuser">Save</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+
+V.settings = () => { const S = db.settings; return `<h1>Settings</h1>
+  <form class="card" id="setf"><h2 class="top">Clinic details (printed on the invoice)</h2><div class="grid">
+    <div><label for="s_name">Clinic name</label><input id="s_name" value="${h(S.clinic_name)}"></div>
+    <div><label for="s_phone">Phone / WhatsApp</label><input id="s_phone" value="${h(S.clinic_phone)}"></div>
+    <div><label for="s_prefix">Invoice number prefix</label><input id="s_prefix" value="${h(S.invoice_prefix)}"></div></div>
+    <label for="s_addr">Address</label><textarea id="s_addr">${h(S.clinic_address)}</textarea>
+    <label for="s_foot">Footer note</label><input id="s_foot" value="${h(S.footer_note)}">
+    <h2>WhatsApp message</h2><textarea id="s_wa" rows="3">${h(S.wa_template)}</textarea>
+    <p class="muted">Placeholders: {nama} {nomor} {klinik} {tanggal} {total}</p>
+    <button class="btn primary">Save settings</button></form>
+  <div class="card"><h2 class="top">Activity log</h2><div class="log">${db.log.slice(0,40).map(l => `<div><span class="muted">${h(l.at)}</span> <b>${h(l.user)}</b> ${h(l.action)} <span class="muted">${h(l.detail)}</span></div>`).join('') || '<p class="muted">Nothing yet.</p>'}</div></div>
+  <div class="card"><h2 class="top">Demo data</h2><p class="muted">Everything is stored only in this browser on this device.</p>
+    <div class="row gap"><button class="btn" id="exportjson">Export data</button><label class="btn" for="importjson">Import data</label><input type="file" id="importjson" accept=".json" class="hide">
+    <button class="btn danger" id="resetdemo">Reset to sample data</button></div></div>`; };
+
+V.notfound = () => `<div class="card"><h1>Not found</h1><a class="btn" href="#invoices">Back</a></div>`;
+V.denied = () => `<div class="card"><h1>No access</h1><p>This page is only for administrators.</p><a class="btn" href="#invoices">Back</a></div>`;
+
+// ---------- router ----------
+const ADMIN_PAGES = ['recap','medicines','fees','users','settings'];
+function route(){
+  me = db.users.find(u => u.id === getSess() && u.active) || null;
+  const hash = location.hash.slice(1) || 'invoices', [page, arg] = hash.split(/-(.+)/);
+  $('#nav').innerHTML = me ? navHtml(page) : '';
+  let html;
+  if (!me) html = V.login();
+  else if (ADMIN_PAGES.includes(page) && !isAdmin()) html = V.denied();
+  else html = ({invoices:V.invoices, new:() => V.invform(null, arg), edit:() => V.invform(arg), preview:() => V.preview(arg), share:() => V.share(arg),
+    patients:V.patients, patient:() => V.patient(arg), recap:V.recap, medicines:V.medicines, fees:V.fees, users:V.users, settings:V.settings}[page] || V.notfound)();
+  if (html === '') return;
+  $('#app').innerHTML = html;
+  if ($('#lines')) drawLines();
+  if ($('#stats')) drawStats();
+  window.scrollTo(0, 0);
+}
+function navHtml(page){
+  const a = (href, t, on) => `<a href="#${href}" class="${on ? 'on' : ''}">${t}</a>`;
+  return a('new', '+ New invoice', page === 'new') + a('invoices', 'Invoices', ['invoices','preview','share','edit'].includes(page)) + a('patients', 'Patients', page.startsWith('patient')) +
+    (isAdmin() ? '<span class="sep"></span>' + a('recap','Monthly recap',page==='recap') + a('medicines','Medicines',page==='medicines') + a('fees','Doctor fees',page==='fees') + a('users','Users',page==='users') + a('settings','Settings',page==='settings') : '') +
+    `<span class="who">${h(me.name)} (${me.role}) <button class="linkbtn" id="logout">Log out</button></span>`;
+}
+addEventListener('hashchange', route);
+
+// ---------- actions ----------
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, id = f.id;
+  if (id === 'loginf'){
+    const u = db.users.find(x => x.username === $('#lu').value.trim().toLowerCase() && x.pass === $('#lp').value && x.active);
+    if (!u) return toast('Wrong username or password.', 'err');
+    setSess(u.id); me = u; log('login'); location.hash = '#invoices'; route();
+  }
+  if (id === 'patf'){
+    const pid = f.dataset.id, then = e.submitter?.dataset.then;
+    const data = {name:$('#f_name').value.trim(), dob:$('#f_dob').value, whatsapp:$('#f_wa').value.trim(), id_number:$('#f_idn').value.trim(), address:$('#f_addr').value.trim()};
+    if (!data.name) return toast('Name is required.', 'err');
+    if (data.whatsapp && waNum(data.whatsapp).length < 9) return toast('WhatsApp number looks too short.', 'err');
+    const dup = data.id_number && db.patients.find(p => p.id_number === data.id_number && String(p.id) !== pid);
+    if (dup) return toast(`ID number already registered to ${dup.name}.`, 'err');
+    let p;
+    if (pid === 'new'){ p = {id:nid(db.patients), created:nowStr(), ...data}; db.patients.push(p); log('patient registered', p.name); }
+    else { p = P(pid); Object.assign(p, data); log('patient edited', p.name); }
+    save(); toast('Patient saved.');
+    location.hash = then === 'invoice' ? '#new-' + p.id : '#patients';
+  }
+  if (id === 'invf'){
+    const pid = +$('#patient_id').value, date = $('#invdate').value || localISO();
+    if (!P(pid)) return toast('Choose a patient from the list.', 'err');
+    const items = [];
+    for (const l of mem.lines){ if (!l.id) continue; const m = db.medicines.find(x => x.id === +l.id); const q = parseInt(l.qty, 10);
+      if (!(q > 0)) return toast(`Quantity for ${m.name} must be at least 1.`, 'err');
+      items.push({kind:'medicine', ref_id:m.id, description:m.name + (m.unit ? ` (${m.unit})` : ''), qty:q, unit_price:m.price, amount:q*m.price}); }
+    $$('.feebox:checked').forEach(c => { const fe = db.fees.find(x => x.id === +c.value); items.unshift({kind:'fee', ref_id:fe.id, description:fe.name, qty:1, unit_price:fe.amount, amount:fe.amount}); });
+    if (!items.length) return toast("Add at least one medicine or doctor's fee.", 'err');
+    const sub = items.reduce((s,i) => s + i.amount, 0), disc = Math.min(sub, toInt($('#discount').value));
+    let inv = f.dataset.id ? INV(f.dataset.id) : null;
+    const fields = {patient_id:pid, invoice_date:date, notes:$('#notes').value.trim(), items, subtotal:sub, discount:disc, total:sub - disc};
+    if (inv) Object.assign(inv, fields);
+    else { inv = {id:nid(db.invoices), number:nextNumber(db, date), status:'draft', paid:false, created_by:me.id, created_at:nowStr(), ...fields}; db.invoices.push(inv); log('invoice drafted', inv.number); }
+    save(); location.hash = '#preview-' + inv.id;
+  }
+  if (id === 'addmed'){
+    const name = $('#m_name').value.trim(), price = toInt($('#m_price').value);
+    if (!name) return toast('Medicine name is required.', 'err');
+    db.medicines.push({id:nid(db.medicines), name, unit:$('#m_unit').value.trim(), price, active:true, updated:nowStr()}); log('medicine added', `${name} ${rp(price)}`); save(); toast(`${name} added.`); route();
+  }
+  if (id === 'addfee'){
+    const name = $('#fe_name').value.trim(), amount = toInt($('#fe_amt').value);
+    if (!name) return toast('Fee name is required.', 'err');
+    db.fees.push({id:nid(db.fees), name, amount, active:true}); log('fee added', `${name} ${rp(amount)}`); save(); toast(`${name} added.`); route();
+  }
+  if (id === 'adduser'){
+    const username = $('#u_name').value.trim().toLowerCase(), pass = $('#u_pass').value;
+    if (!/^[a-z0-9._-]{3,30}$/.test(username)) return toast('Username: 3-30 letters, numbers or . _ -', 'err');
+    if (db.users.some(u => u.username === username)) return toast('That username is taken.', 'err');
+    if (pass.length < 4) return toast('Password is too short.', 'err');
+    db.users.push({id:nid(db.users), username, name:$('#u_full').value.trim() || username, pass, role:$('#u_role').value, active:true}); log('user created', username); save(); toast(`User ${username} created.`); route();
+  }
+  if (id === 'setf'){
+    Object.assign(db.settings, {clinic_name:$('#s_name').value.trim(), clinic_phone:$('#s_phone').value.trim(), invoice_prefix:$('#s_prefix').value.trim() || 'INV',
+      clinic_address:$('#s_addr').value.trim(), footer_note:$('#s_foot').value.trim(), wa_template:$('#s_wa').value.trim()});
+    log('settings changed'); save(); toast('Settings saved.');
+  }
+});
+
+document.addEventListener('click', async e => {
+  const t = e.target, row = t.closest('tr[data-id]'), id = +(t.dataset.id || row?.dataset.id);
+  if (t.id === 'logout'){ log('logout'); setSess(null); location.hash = ''; route(); }
+  if (t.id === 'addline'){ mem.lines.push({id:'', qty:1}); drawLines(); }
+  if (t.classList.contains('del')){ mem.lines.splice(+t.closest('.line').dataset.i, 1); if (!mem.lines.length) mem.lines.push({id:'', qty:1}); drawLines(); }
+  if (t.id === 'verify'){
+    if (!$('#checked').checked) return toast('Tick the box to confirm you checked the invoice.', 'err');
+    const inv = INV(location.hash.split('-')[1]); Object.assign(inv, {status:'sent', sent_at:nowStr(), verified_by:me.name}); log('invoice verified', inv.number); save(); location.hash = '#share-' + inv.id;
+  }
+  if (t.id === 'deldraft' && confirm('Delete this draft?')){
+    const inv = INV(location.hash.split('-')[1]); db.invoices = db.invoices.filter(i => i !== inv); log('draft deleted', inv.number); save(); toast('Draft deleted.'); location.hash = '#invoices';
+  }
+  if (t.id === 'dlpdf'){ const inv = INV(location.hash.split('-')[1]); download(pdfOf(inv), fname(inv), 'application/pdf'); }
+  if (t.id === 'sharepdf'){
+    const inv = INV(location.hash.split('-')[1]), file = new File([pdfOf(inv)], fname(inv), {type:'application/pdf'});
+    try {
+      if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:inv.number, text:waMessage(inv)});
+      else { toast('This browser can’t share files directly. The PDF is downloading; attach it in WhatsApp.', 'warn'); download(file, fname(inv), 'application/pdf'); }
+    } catch (err) { if (err.name !== 'AbortError') toast('Could not share: ' + err.message, 'err'); }
+  }
+  if (t.classList.contains('void') && t.tagName === 'BUTTON'){
+    const inv = INV(id); if (!confirm(`Cancel invoice ${inv.number}? It will be excluded from totals.`)) return;
+    inv.status = 'void'; inv.paid = false; log('invoice void', inv.number); save(); route();
+  }
+  if (t.id === 'csv'){
+    const month = mem.month || localISO().slice(0,7), q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+    const lines = [['Invoice No','Invoice Date','Patient','Subtotal','Discount','Total','Status','Paid','Paid At','Verified By'].join(',')];
+    db.invoices.filter(i => i.status !== 'draft' && i.invoice_date.startsWith(month)).forEach(i => lines.push([i.number, i.invoice_date, P(i.patient_id)?.name, i.subtotal, i.discount, i.total, i.status, i.paid?'YES':'NO', i.paid_at||'', i.verified_by||''].map(q).join(',')));
+    download('\ufeff' + lines.join('\n'), `recap-${month}.csv`, 'text/csv');
+  }
+  if (t.classList.contains('savemed')){
+    const m = db.medicines.find(x => x.id === id), name = row.querySelector('.e_name').value.trim(); if (!name) return toast('Name is required.', 'err');
+    Object.assign(m, {name, unit:row.querySelector('.e_unit').value.trim(), price:toInt(row.querySelector('.e_price').value), active:row.querySelector('.e_active').checked, updated:nowStr()});
+    log('medicine updated', `${m.name} ${rp(m.price)}`); save(); toast(`${m.name} updated.`); route();
+  }
+  if (t.classList.contains('savefee')){
+    const f = db.fees.find(x => x.id === id), name = row.querySelector('.e_name').value.trim(); if (!name) return toast('Name is required.', 'err');
+    Object.assign(f, {name, amount:toInt(row.querySelector('.e_amt').value), active:row.querySelector('.e_active').checked});
+    log('fee updated', `${f.name} ${rp(f.amount)}`); save(); toast(`${f.name} updated.`); route();
+  }
+  if (t.classList.contains('saveuser')){
+    const u = db.users.find(x => x.id === id), role = row.querySelector('.e_role').value, active = row.querySelector('.e_active').checked, pass = row.querySelector('.e_pass').value;
+    if (u.id === me.id && (role !== 'admin' || !active)) return toast("You can't remove your own admin access.", 'err');
+    Object.assign(u, {name:row.querySelector('.e_name').value.trim() || u.username, role, active}); if (pass) u.pass = pass;
+    log('user updated', u.username); save(); toast('User updated.'); route();
+  }
+  if (t.id === 'exportjson') download(JSON.stringify(db, null, 1), `hadyan-demo-data-${localISO()}.json`, 'application/json');
+  if (t.id === 'resetdemo' && confirm('Delete everything in this browser and reload the sample data?')){ db = seed(); save(); log('demo reset'); toast('Sample data restored.'); route(); }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'pq'){ mem.pq = t.value; const pos = t.selectionStart; route(); const n = $('#pq'); n.focus(); n.setSelectionRange(pos, pos); }
+  if (t.id === 'ptsearch'){ const o = $$('#ptlist option').find(o => o.value === t.value); $('#patient_id').value = o ? o.dataset.id : ''; }
+  if (t.classList.contains('qty')){ const l = mem.lines[+t.closest('.line').dataset.i]; l.qty = t.value; const m = db.medicines.find(x => x.id === +l.id);
+    t.parentElement.querySelector('.amt').textContent = m ? rp(m.price * (+t.value || 0)) : '-'; recalc(); }
+  if (t.id === 'discount') recalc();
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.classList.contains('med')){ mem.lines[+t.closest('.line').dataset.i].id = t.value; drawLines(); }
+  if (t.classList.contains('feebox')) recalc();
+  if (t.id === 'rmonth'){ mem.month = t.value || localISO().slice(0,7); route(); }
+  if (t.id === 'rst'){ mem.rst = t.value; route(); }
+  if (t.classList.contains('paidbox')){
+    const inv = INV(t.dataset.id); inv.paid = t.checked; inv.paid_at = t.checked ? nowStr() : null;
+    log(t.checked ? 'marked paid' : 'marked unpaid', inv.number); save(); route();
+  }
+  if (t.id === 'importjson' && t.files[0]){
+    const r = new FileReader();
+    r.onload = () => { try { const d = JSON.parse(r.result); if (!d.users || !d.invoices) throw 0; if (confirm('Replace all data in this browser with the imported file?')){ db = d; save(); toast('Data imported.'); route(); } }
+      catch(err){ toast('That file is not a Hadyan data export.', 'err'); } };
+    r.readAsText(t.files[0]);
+  }
+});
+
+load();
+route();
+
+}
+</script>
+</body>
+</html>
